@@ -81,26 +81,40 @@ Automatically detects your current NVIDIA driver version from `/proc/driver/nvid
 
 ### Prerequisites
 - Linux system with Flatpak installed
-- CMake 3.10+
+- GNU Make
 - C++17 compatible compiler (g++, clang)
-- nlohmann/json library
 
-### Build
+### Build and install
 
-```bash
-cd flatpaktree
-mkdir build
-cd build
-cmake ..
-cmake --build .
+Default install PREFIX is /usr/bin for global install.
+
+```
+$ make
+$ sudo make install
 ```
 
-The executable will be at `build/flatpaktree`.
+Set PREFIX for user install, i.e.:
+
+```
+$ make
+$ PREFIX="$HOME/.local/bin" make install
+```
+
+
+### Uninstall
+
+```
+$ sudo make uninstall
+```
+
+```
+$ PREFIX="$HOME/.local/bin" make uninstall
+```
 
 ## Usage
 
-```bash
-./flatpaktree [options]
+```
+flatpaktree [options]
 ```
 
 ### Options
@@ -115,23 +129,23 @@ The executable will be at `build/flatpaktree`.
 ### Examples
 
 **Show all dependencies:**
-```bash
-./flatpaktree
+```
+$ flatpaktree
 ```
 
 **Export runtime data to JSON:**
-```bash
-./flatpaktree --json-runtimes > runtimes.json
+```
+$ flatpaktree --json-runtimes > runtimes.json
 ```
 
 **Remove unused NVIDIA runtimes (dangerous!):**
-```bash
-./flatpaktree --remove-unused-nvidia
+```
+$ flatpaktree --remove-unused-nvidia
 ```
 
 **No color output (useful for piping):**
-```bash
-./flatpaktree --no-color
+```
+$ flatpaktree --no-color
 ```
 
 ## Output Sections
@@ -173,15 +187,15 @@ This handles multi-part app names and variable column widths gracefully.
 
 After reviewing the output, you can safely remove unused runtimes manually:
 
-```bash
+```
 # Remove a specific unused NVIDIA runtime
-flatpak uninstall -y org.freedesktop.Platform.GL.nvidia-595-71-05
+$ flatpak uninstall -y org.freedesktop.Platform.GL.nvidia-595-71-05
 
 # Remove all unused openh264 codecs
-flatpak uninstall -y org.freedesktop.Platform.openh264
+$ flatpak uninstall -y org.freedesktop.Platform.openh264
 
 # Or let the tool do it
-./flatpaktree --remove-unused-nvidia
+$ flatpaktree --remove-unused-nvidia
 ```
 
 ## License
