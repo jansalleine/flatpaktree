@@ -8,7 +8,7 @@
 #include <algorithm>
 #include <regex>
 
-#include <nlohmann/json.hpp>
+#include "nlohmann/json.hpp"
 using json = nlohmann::json;
 
 // #define F_CORE_DEBUG 1
